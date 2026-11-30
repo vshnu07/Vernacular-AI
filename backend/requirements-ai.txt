@@ -1,0 +1,4 @@
+# Optional, loaded only when a teacher starts document indexing.
+# First use downloads intfloat/multilingual-e5-small from the model registry.
+sentence-transformers>=3.0,<6.0
+faiss-cpu>=1.8,<2.0
