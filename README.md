@@ -6,7 +6,7 @@ Repository: https://github.com/vshnu07/Vernacular-AI
 
 A CSE473 prototype for primary learning in English and Telugu. It includes a React/Vite interface and FastAPI service with student/teacher authentication, role-protected routes, starter lessons/quizzes, saved progress, document upload, and optional LangGraph/RAG modules.
 
-**Verified:** local UI lint/build, API authentication and role checks, seeded lessons/quizzes, saved quiz and lesson progress, teacher-created classrooms with student join codes and progress rosters, admin account activation controls and safe agent activity metadata, SQLite migrations, seventeen backend tests, and an authenticated local speech transcription request. Hosted Deepgram routes are mocked in tests only and have not been live-verified. Tutor needs Ollama/the configured model; translation and speech quality need human evaluation. This is not ready for public use with children.
+**Verified:** local UI lint/build, API authentication and role checks, seeded lessons/quizzes, saved quiz and lesson progress, teacher-created classrooms with student join codes and progress rosters, admin account activation controls and safe agent activity metadata, SQLite migrations, eighteen backend tests, and an authenticated local speech transcription request. Hosted Deepgram routes are mocked in tests only and have not been live-verified. Tutor needs Ollama/the configured model; translation and speech quality need human evaluation. This is not ready for public use with children.
 
 ## Run locally
 
@@ -60,7 +60,11 @@ The CLI prompts for the password without echoing it.
 
 ## Privacy and deployment
 
-Local database, uploads, chunks and FAISS indexes are development data and ignored by Git. Use fake learner data. Public use needs consent and institutional child-safety/privacy review, secured backend, persistent PostgreSQL, private file/vector storage, monitoring, backups and a retention policy. The public API cannot depend on Ollama on a personal Mac. Free hosting may cap uptime, CPU, storage, bandwidth and request time; no hosting provider or deployment has been selected/tested.
+**Public site:** https://vernacular-ai-three.vercel.app (Vercel). The public landing page and read-only `/api/v1/health`, `/api/v1/subjects`, `/api/v1/lessons`, and `/api/v1/quizzes` endpoints were checked on 30 November 2026. A Neon Free PostgreSQL resource is linked to the Vercel project. This verifies basic hosting and catalog APIs, not production readiness.
+
+Before enabling real accounts, configure a stable `JWT_SECRET_KEY` in Vercel backend environment variables; the code currently generates an ephemeral default when it is absent, which can invalidate tokens across serverless cold starts. Public voice tutoring, hosted model inference, TTS, durable learner data, and language quality have not been end-to-end verified. The public API cannot depend on Ollama on a personal Mac.
+
+Local database, uploads, chunks and FAISS indexes are development data and ignored by Git. Use fake learner data. Public use needs consent and institutional child-safety/privacy review, secured backend, private file/vector storage, monitoring, backups and a retention policy. Free hosting may cap uptime, CPU, storage, bandwidth and request time. Do not use real children’s data until privacy, account security, persistence, and recovery have been reviewed.
 
 ## Structure
 
