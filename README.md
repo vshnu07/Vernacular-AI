@@ -60,6 +60,12 @@ The CLI prompts for the password without echoing it.
 
 ## Privacy and deployment
 
+### Render demo deployment
+
+The repository includes `render.yaml` for a free Render Blueprint with a FastAPI service and a Vite static site. Connect this GitHub repository to Render and create a Blueprint from the repository root. The frontend uses `VITE_API_BASE_URL` to call the Render API; when that variable is empty, local development and the existing Vercel rewrites continue to use `/api` on the same origin.
+
+This setup is for a temporary demonstration only. It uses SQLite on Render's ephemeral filesystem, so accounts, progress, and other database records can disappear after restarts or deploys. The free web service can sleep when idle, and the local Ollama model on the development Mac is not available to Render. Voice transcription defaults to local Whisper and may exceed the free service's 512 MB memory. Do not enter real children's data or present the hosted AI/voice features as verified. Render's free Postgres expires 30 days after creation, so this Blueprint does not create one.
+
 **Public site:** https://vernacular-ai-three.vercel.app (Vercel). The public landing page and read-only `/api/v1/health`, `/api/v1/subjects`, `/api/v1/lessons`, and `/api/v1/quizzes` endpoints were checked on 30 November 2026. A Neon Free PostgreSQL resource is linked to the Vercel project. This verifies basic hosting and catalog APIs, not production readiness.
 
 Before enabling real accounts, configure a stable `JWT_SECRET_KEY` in Vercel backend environment variables; the code currently generates an ephemeral default when it is absent, which can invalidate tokens across serverless cold starts. Public voice tutoring, hosted model inference, TTS, durable learner data, and language quality have not been end-to-end verified. The public API cannot depend on Ollama on a personal Mac.
